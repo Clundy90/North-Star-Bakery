@@ -2,7 +2,7 @@
   color-scheme: light;
   --ink: #26332a;
   --green: #355542;
-  --rust: #b65f3c;
+  --rust: #9e4e2e;
   --cream: #fbf8f1;
   --muted: rgba(38, 51, 42, 0.72);
   --paper: rgba(255, 255, 255, 0.65);
@@ -224,21 +224,63 @@ button {
     transform 160ms ease;
 }
 
+.button-link:link {
+  background: var(--green);
+  color: var(--cream);
+}
+
+.button-link:visited {
+  background: var(--rust);
+  color: var(--cream);
+}
+
 .button-link:hover,
 button:hover {
   transform: translateY(-1px);
   background: var(--ink);
 }
 
+.button-link:active {
+  background: var(--rust);
+  color: var(--cream);
+}
+
 .text-link {
-  color: var(--green);
   font-weight: 700;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
 
-.home-details .text-link {
+.text-link:link {
+  color: var(--green);
+}
+
+.home-details .text-link:link {
   color: var(--cream);
+}
+
+.text-link:visited {
+  color: var(--rust);
+}
+
+.home-details .text-link:visited {
+  color: #f0c2a8;
+}
+
+.text-link:hover {
+  color: var(--ink);
+}
+
+.home-details .text-link:hover {
+  color: #fff;
+}
+
+.text-link:active {
+  color: var(--rust);
+}
+
+.home-details .text-link:active {
+  color: #f5b393;
 }
 
 .section {
