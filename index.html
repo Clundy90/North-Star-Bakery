@@ -8,7 +8,29 @@
       name="description"
       content="Handmade sourdough, pastries, and celebration cakes from North Star Bakery."
     />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("north-star-theme") === "dark") {
+            document.documentElement.dataset.theme = "dark";
+          }
+        } catch (error) {
+          // Fall back to light mode if storage is unavailable.
+        }
+      })();
+    </script>
+    <style>
+      html[data-theme="dark"] {
+        background-color: #1d2722;
+        color: #f3eee4;
+        color-scheme: dark;
+      }
+    </style>
     <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/saveMode.js" defer></script>
+    <script src="js/lightDarkMode.js" defer></script>
+    <script src="js/salesEventCalendar.js" defer></script>
+    <script src="js/eventListeners.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -25,6 +47,9 @@
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
+      <button class="theme-toggle" type="button" aria-pressed="false">
+        Dark mode
+      </button>
     </header>
 
     <main id="main-content">
@@ -95,6 +120,90 @@
               <p>A dozen assorted cookies, baked fresh and ready to share.</p>
               <p class="price">$14.99</p>
             </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section sales-section" id="sales-calendar">
+        <div class="section-heading">
+          <h2>Sales &amp; bakery events</h2>
+          <p>
+            Browse our weekly specials and choose a date to see what's on sale.
+          </p>
+        </div>
+        <div
+          class="calendar-filters"
+          role="group"
+          aria-label="Filter bakery specials"
+        >
+          <button type="button" data-sale-filter="all" aria-pressed="true">
+            All
+          </button>
+          <button type="button" data-sale-filter="breads" aria-pressed="false">
+            Breads
+          </button>
+          <button
+            type="button"
+            data-sale-filter="pastries"
+            aria-pressed="false"
+          >
+            Pastries
+          </button>
+          <button type="button" data-sale-filter="sweets" aria-pressed="false">
+            Sweets
+          </button>
+          <p class="calendar-filter-summary" aria-live="polite"></p>
+        </div>
+        <div class="sales-layout">
+          <div class="calendar-card">
+            <div class="calendar-heading">
+              <button
+                class="calendar-nav"
+                type="button"
+                data-calendar-step="-1"
+                aria-label="Show previous month"
+              >
+                Previous
+              </button>
+              <h3 class="calendar-month" aria-live="polite">
+                Monthly Specials
+              </h3>
+              <button
+                class="calendar-nav calendar-today"
+                type="button"
+                data-calendar-today
+              >
+                Today
+              </button>
+              <button
+                class="calendar-nav"
+                type="button"
+                data-calendar-step="1"
+                aria-label="Show next month"
+              >
+                Next
+              </button>
+            </div>
+            <div class="calendar-grid calendar-weekdays" aria-hidden="true">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span>
+              <span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div
+              class="calendar-grid calendar-days"
+              role="group"
+              aria-label="Calendar dates"
+            ></div>
+          </div>
+          <article class="event-details" aria-live="polite">
+            <p class="event-date"></p>
+            <span class="event-badge" hidden></span>
+            <h3 class="event-title">Choose a date</h3>
+            <p class="event-description">
+              Select a day in the calendar to see its bakery special.
+            </p>
+            <a class="text-link sales-inquiry-link" href="contact.html" hidden>
+              Ask us about this special
+            </a>
           </article>
         </div>
       </section>

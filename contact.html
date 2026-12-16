@@ -8,13 +8,36 @@
       name="description"
       content="Visit North Star Bakery or send a question and pre-order request."
     />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("north-star-theme") === "dark") {
+            document.documentElement.dataset.theme = "dark";
+          }
+        } catch (error) {
+          // Fall back to light mode if storage is unavailable.
+        }
+      })();
+    </script>
+    <style>
+      html[data-theme="dark"] {
+        background-color: #1d2722;
+        color: #f3eee4;
+        color-scheme: dark;
+      }
+    </style>
     <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/saveMode.js" defer></script>
+    <script src="js/lightDarkMode.js" defer></script>
+    <script src="js/formValidation.js" defer></script>
+    <script src="js/saveForm.js" defer></script>
+    <script src="js/eventListeners.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <a class="brand" href="index.html">
-        <img src="images/bakery-logo_c.png" alt="" />
+        <img src="images/bakery-logo_c.png" alt="" width="1667" height="1423" />
         <span>North Star<br />Bakery</span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
@@ -25,6 +48,9 @@
           <li><a href="contact.html" aria-current="page">Contact</a></li>
         </ul>
       </nav>
+      <button class="theme-toggle" type="button" aria-pressed="false">
+        Dark mode
+      </button>
     </header>
 
     <main id="main-content">
@@ -53,7 +79,7 @@
         <section class="form-card">
           <h2>Send us a note</h2>
           <p>Tell us what you have in mind and we’ll be in touch.</p>
-          <form action="#" method="post">
+          <form action="#" method="post" novalidate>
             <fieldset>
               <legend>Your details</legend>
 
@@ -64,8 +90,11 @@
                 name="customer_name"
                 required
                 minlength="2"
+                pattern="[A-Za-z][A-Za-z\s'.\-]{1,}"
                 autocomplete="name"
+                aria-describedby="customer-name-error"
               />
+              <p class="field-error" id="customer-name-error"></p>
 
               <label for="customer-email">Email address</label>
               <input
@@ -74,7 +103,9 @@
                 name="customer_email"
                 required
                 autocomplete="email"
+                aria-describedby="customer-email-error"
               />
+              <p class="field-error" id="customer-email-error"></p>
             </fieldset>
 
             <fieldset>
@@ -86,12 +117,18 @@
               <input type="date" id="pickup-date" name="pickup_date" />
 
               <label for="request-type">Request type</label>
-              <select id="request-type" name="request_type" required>
+              <select
+                id="request-type"
+                name="request_type"
+                required
+                aria-describedby="request-type-error"
+              >
                 <option value="">Select a request type</option>
                 <option value="pre-order">Baked goods pre-order</option>
                 <option value="catering">Event / catering inquiry</option>
                 <option value="general">General question</option>
               </select>
+              <p class="field-error" id="request-type-error"></p>
 
               <label for="item-details">Item details & quantities</label>
               <textarea
@@ -99,7 +136,9 @@
                 name="item_details"
                 rows="4"
                 required
+                aria-describedby="item-details-error"
               ></textarea>
+              <p class="field-error" id="item-details-error"></p>
 
               <label for="allergy-notes">Allergy notes (if applicable)</label>
               <textarea
@@ -110,6 +149,7 @@
             </fieldset>
 
             <button type="submit">Submit request</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
           </form>
         </section>
       </div>

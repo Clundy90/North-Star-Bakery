@@ -8,13 +8,34 @@
       name="description"
       content="Meet the people and local growers behind North Star Bakery."
     />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("north-star-theme") === "dark") {
+            document.documentElement.dataset.theme = "dark";
+          }
+        } catch (error) {
+          // Fall back to light mode if storage is unavailable.
+        }
+      })();
+    </script>
+    <style>
+      html[data-theme="dark"] {
+        background-color: #1d2722;
+        color: #f3eee4;
+        color-scheme: dark;
+      }
+    </style>
     <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/saveMode.js" defer></script>
+    <script src="js/lightDarkMode.js" defer></script>
+    <script src="js/eventListeners.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <a class="brand" href="index.html">
-        <img src="images/bakery-logo_c.png" alt="" />
+        <img src="images/bakery-logo_c.png" alt="" width="1667" height="1423" />
         <span>North Star<br />Bakery</span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
@@ -25,6 +46,9 @@
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
+      <button class="theme-toggle" type="button" aria-pressed="false">
+        Dark mode
+      </button>
     </header>
 
     <main id="main-content">
@@ -65,8 +89,8 @@
       <section class="section content-card">
         <h2>Meet our bakers</h2>
         <p>
-          Led by head baker Clara Vance and pastry chef Mateo Silva, our small
-          team shapes, scores, and bakes every batch by hand.
+          Led by head baker Isabella Booth and pastry chef Nathaniel Lundy, our
+          small but mighty team shapes, scores, and bakes every batch by hand.
         </p>
         <div class="audio-panel">
           <h3>A welcome message from our kitchen</h3>
@@ -74,9 +98,9 @@
           <audio controls preload="none">
             <source src="media/bakery-welcome_c.mp3" type="audio/mpeg" />
             Your browser does not support the HTML audio element. Please visit
-            us in person or contact us to learn more about our daily baking
-            process.
+            us in person or contact us to hear a greeting from our bakers.
           </audio>
+          <br />
           <details>
             <summary>Read transcript</summary>
             <p>

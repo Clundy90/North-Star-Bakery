@@ -8,13 +8,34 @@
       name="description"
       content="Browse artisan breads, morning pastries, and celebration cakes at North Star Bakery."
     />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("north-star-theme") === "dark") {
+            document.documentElement.dataset.theme = "dark";
+          }
+        } catch (error) {
+          // Fall back to light mode if storage is unavailable.
+        }
+      })();
+    </script>
+    <style>
+      html[data-theme="dark"] {
+        background-color: #1d2722;
+        color: #f3eee4;
+        color-scheme: dark;
+      }
+    </style>
     <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/saveMode.js" defer></script>
+    <script src="js/lightDarkMode.js" defer></script>
+    <script src="js/eventListeners.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <a class="brand" href="index.html">
-        <img src="images/bakery-logo_c.png" alt="" />
+        <img src="images/bakery-logo_c.png" alt="" width="1667" height="1423" />
         <span>North Star<br />Bakery</span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
@@ -25,6 +46,9 @@
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
+      <button class="theme-toggle" type="button" aria-pressed="false">
+        Dark mode
+      </button>
     </header>
 
     <main id="main-content">
